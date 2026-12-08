@@ -1,0 +1,342 @@
+/* =============================================
+   RESET & BASE
+   ============================================= */
+   *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+:root {
+    --couleur-principale:   #5aa0ee;   /* bleu accent, un peu éclairci pour le contraste */
+    --couleur-principale-2: #1f3a5f;   /* bleu profond (boutons, survols) */
+    --couleur-sombre:       #0d0d0f;   /* header / footer */
+    --couleur-fond:         #161618;   /* fond de page */
+    --couleur-fond-card:    #212124;   /* fond des sections */
+    --couleur-bordure:      #3a3a3f;
+    --couleur-texte:        #e6e6e9;   /* texte principal */
+    --couleur-titre:        #ffffff;   /* titres h1/h3 */
+    --couleur-texte-doux:   #b4b4bc;   /* listes, descriptions */
+    --couleur-texte-faible: #8e8e98;   /* dates, footer */
+    --rayon:                8px;
+    --ombre:                0 2px 10px rgba(0,0,0,0.6);
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+a {
+    color: var(--couleur-principale);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--couleur-principale);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+    background-color: var(--couleur-sombre);
+    color: var(--couleur-titre);
+    padding: 2.5rem 2rem;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.header-content {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.photo-profil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #fff;            /* le logo est noir sur fond blanc */
+    border: 4px solid var(--couleur-principale);
+    flex-shrink: 0;
+}
+
+.identite h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+    color: var(--couleur-titre);
+}
+
+.titre-poste {
+    color: var(--couleur-principale);
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+}
+
+.coordonnees {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--couleur-texte-doux);
+}
+
+.coordonnees a {
+    color: var(--couleur-texte);
+}
+
+.coordonnees a:hover {
+    color: var(--couleur-principale);
+}
+
+/* =============================================
+   MAIN
+   ============================================= */
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+main nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    font-size: 0.95rem;
+    justify-content: center;
+}
+
+main nav a {
+    border: 2px solid var(--couleur-principale-2);
+    border-radius: 40px;
+    padding: 8px 16px;
+    background-color: var(--couleur-principale-2);
+    color: var(--couleur-titre);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+main nav a:hover {
+    background-color: transparent;
+    border-color: var(--couleur-principale);
+    color: var(--couleur-principale);
+    text-decoration: none;
+}
+
+/* =============================================
+   SECTIONS
+   ============================================= */
+section {
+    background-color: var(--couleur-fond-card);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: 1.5rem 2rem;
+    box-shadow: var(--ombre);
+    scroll-margin-top: 1rem;
+}
+
+section h2 {
+    font-size: 1.25rem;
+    color: var(--couleur-principale);
+    border-bottom: 2px solid var(--couleur-bordure);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Paragraphes des sections (ex. « À propos ») */
+section > p {
+    line-height: 1.75;
+    max-width: 75ch;
+}
+
+section > p + p {
+    margin-top: 1rem;
+}
+
+/* =============================================
+   ENTRÉES (Expériences / Formation)
+   ============================================= */
+.entree {
+    margin-bottom: 1.2rem;
+}
+
+.entree:last-child {
+    margin-bottom: 0;
+}
+
+.entree-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.entree-header h3 {
+    font-size: 1rem;
+    color: var(--couleur-titre);
+}
+
+.periode {
+    font-size: 0.85rem;
+    color: var(--couleur-texte-faible);
+    white-space: nowrap;
+}
+
+.employeur {
+    font-size: 0.9rem;
+    color: var(--couleur-texte);
+    margin: 0.2rem 0 0.5rem;
+}
+
+.entree p {
+    color: var(--couleur-texte-doux);
+    font-size: 0.95rem;
+}
+
+.entree p.employeur {
+    color: var(--couleur-texte);
+    font-size: 0.9rem;
+}
+
+.entree ul {
+    padding-left: 1.3rem;
+    font-size: 0.95rem;
+    color: var(--couleur-texte-doux);
+}
+
+.entree ul li {
+    margin-bottom: 0.2rem;
+}
+
+.entree ul li::marker {
+    color: var(--couleur-principale);
+}
+
+/* =============================================
+   COMPÉTENCES – GRILLE
+   ============================================= */
+.competences-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.competence-groupe h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    color: var(--couleur-titre);
+}
+
+.competence-groupe ul {
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--couleur-texte-doux);
+}
+
+.competence-groupe ul li::before {
+    content: "▸ ";
+    color: var(--couleur-principale);
+}
+
+/* =============================================
+   QUALITÉS – GRILLE
+   ============================================= */
+.qualite-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.qualite-groupe h3 {
+    font-size: 0.95rem;
+    color: var(--couleur-titre);
+    text-align: center;
+    padding: 0.6rem 0.8rem;
+    background-color: var(--couleur-fond);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+}
+
+/* =============================================
+   HOBBYS
+   ============================================= */
+.Hobbys-liste {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 7rem;
+    font-size: 0.95rem;
+    justify-content: center;
+    color: var(--couleur-texte);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.85rem;
+    color: var(--couleur-texte-faible);
+    background-color: var(--couleur-sombre);
+    border-top: 1px solid var(--couleur-bordure);
+    margin-top: 1rem;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .coordonnees {
+        justify-content: center;
+    }
+
+    .entree-header {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    section {
+        padding: 1.2rem;
+    }
+
+    .Hobbys-liste {
+        gap: 0.6rem 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    main nav a {
+        transition: none;
+    }
+}
